@@ -1,0 +1,48 @@
+name: Windows
+
+on:
+  pull_request:
+  push:
+    branches: [main, development]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Cancel stale PR runs, but build every accepted commit on main.
+concurrency:
+  group: windows-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: Windows build and tests
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compile, test and verify the Windows package
+        shell: powershell
+        run: .\Test.ps1 -Package -ReleaseBaseline
+      - name: Smoke-test the packaged app on Windows
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        shell: powershell
+        run: .\tests\SmokePackage.ps1 (Get-ChildItem -LiteralPath dist -Filter 'RAM-Reclaim-*-win-x64.zip' -File).FullName
+      - name: Save the executable and matching worker scripts
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: dist/*.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 30
+      - name: Save the SHA-256 checksum
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: dist/*.zip.sha256
+          archive: false
+          if-no-files-found: error
+          retention-days: 30

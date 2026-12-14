@@ -1,0 +1,4 @@
+# Keep build inputs byte-identical on Windows and Linux.
+* text=auto eol=lf
+*.ico binary
+*.png binary

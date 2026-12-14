@@ -1,0 +1,27 @@
+name: Feature or advice request
+description: Suggest a change or correct process or service guidance.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use examples that are safe to share publicly. Leave out personal paths, private software names and inventory exports.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Which tab or task is involved? What gets in your way today?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would help?
+      description: Include any effects on existing choices, other apps or running work.
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: Public documentation (optional)
+      description: For advice corrections, a Microsoft or software vendor reference is especially useful.

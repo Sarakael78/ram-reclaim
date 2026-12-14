@@ -1,0 +1,32 @@
+name: Bug report
+description: Report unexpected behavior or a build problem.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report is public.** [Report security concerns privately](https://github.com/Sarakael78/ram-reclaim/blob/main/SECURITY.md).
+        Use fictional examples. Do not attach an export, knowledge file, research prompt or unedited screenshot.
+        You do not need to repeat a destructive action to file a report.
+  - type: input
+    id: environment
+    attributes:
+      label: RAM Reclaim version and Windows version
+      description: See the app footer and Windows Settings → System → About. Omit device names and IDs.
+      placeholder: e.g. 1.4.0, Windows 11 24H2, WSL 2
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: Include the tab, filters and relevant Keep choices, or the build step that failed.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened, and what did you expect?
+      description: Redact names, paths and identifiers from any error text.
+    validations:
+      required: true

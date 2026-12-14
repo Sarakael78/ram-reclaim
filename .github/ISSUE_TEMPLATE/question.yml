@@ -1,0 +1,11 @@
+name: Usage question
+description: Ask about setup, a control or how to interpret a result.
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like to understand?
+      description: Include your app version if known. Use fictional examples. Do not share exports, private names, paths or security details.
+    validations:
+      required: true

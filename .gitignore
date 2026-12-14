@@ -1,0 +1,41 @@
+# Compiled binaries and build output
+*.exe
+*.dll
+*.pdb
+*.obj
+*.tmp
+build/
+bin/
+obj/
+dist/
+
+# Local preferences, exports and verification output
+close-apps.txt
+appearance.txt
+shell-recovery-profiles.txt
+build-version.txt
+build-version.lock
+knowledge.json
+*.lnk
+*.zip
+*.log
+build-info.json
+*.csv
+*.dmp
+*.etl
+
+# Local editor files and credentials
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+Thumbs.db
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.pem
+*.key
